@@ -30,7 +30,7 @@ android {
 		abi {
 			enable true
 			reset()
-			include 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+			include 'armeabi-v7a', 'arm64-v8a', 'x86_64'
 		}
 	}
 
@@ -59,8 +59,17 @@ if (new File(depsDir, 'armeabi-v7a').exists()) {
 		overwrite false
 	}
 
-	tasks.register("getDeps", Copy) {
+	// Craft World: the prebuilt deps are pinned by checksum ('latest' is a moving name upstream);
+	// a different file fails the build instead of silently changing what we ship
+	tasks.register('verifyDeps', de.undercouch.gradle.tasks.download.Verify) {
 		dependsOn tasks.named("downloadDeps")
+		src depsZip
+		algorithm 'SHA-256'
+		checksum 'ceb652494184b75085b5fbf232bc59da347b1c4fea119f300e9f40a16b3aeed8'
+	}
+
+	tasks.register("getDeps", Copy) {
+		dependsOn tasks.named("verifyDeps")
 
 		from zipTree(depsZip)
 		into depsDir
