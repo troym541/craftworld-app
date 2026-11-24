@@ -1,19 +1,19 @@
 !include "meta.nsh"
 # useful docs: <https://nsis.sourceforge.io/Docs/Chapter4.html>
 
-OutFile "..\${PROJECT_NAME}-${VERSION_STRING}.exe"
+OutFile "..\CraftWorld-${VERSION_STRING}-setup.exe"
 Name "${PROJECT_NAME_C}"
 Icon "${ICONPATH}"
 SetCompressor /SOLID lzma
 SetDateSave off
 RequestExecutionLevel user
 
-VIAddVersionKey "CompanyName" "${PROJECT_NAME_C} community"
+VIAddVersionKey "CompanyName" "Lucky Duck Productions LLC"
 VIAddVersionKey "FileDescription" "${PROJECT_NAME_C} self-extracting launcher"
 VIAddVersionKey "FileVersion" "${VERSION_STRING}"
 VIAddVersionKey "ProductName" "${PROJECT_NAME_C}"
 VIAddVersionKey "InternalName" "${PROJECT_NAME}"
-VIAddVersionKey "LegalCopyright" "(c) 2010-2026 Perttu Ahola (celeron55) and contributors"
+VIAddVersionKey "LegalCopyright" "Luanti engine (c) 2010-2026 Perttu Ahola (celeron55) and contributors, LGPL-2.1-or-later. Craft World build by Lucky Duck Productions LLC"
 # these are required, but don't take arbitrary strings
 VIProductVersion "0.0.0.0"
 VIFileVersion "0.0.0.0"
@@ -21,10 +21,10 @@ VIFileVersion "0.0.0.0"
 !if ${DEVELOPMENT_BUILD} == 1
 # since the version string needs to be unique for the "extract once" logic to work,
 # and dev builds may not have one we choose to just always extract
-!define TARGET_DIR "$TEMP\${PROJECT_NAME}-dev"
+!define TARGET_DIR "$TEMP\CraftWorld-dev"
 !else
 !if ${DEVELOPMENT_BUILD} == 0
-!define TARGET_DIR "$LOCALAPPDATA\${PROJECT_NAME}\${VERSION_STRING}"
+!define TARGET_DIR "$LOCALAPPDATA\CraftWorld\${VERSION_STRING}"
 # signals successful extraction
 !define DUMMY_FILE "${TARGET_DIR}\.extracted"
 !else
