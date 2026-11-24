@@ -429,6 +429,14 @@ void set_default_settings()
 	settings->setDefault("update_information_url", "");
 #endif
 
+	// Craft World app (Lucky Duck Productions build of Luanti, LGPL-2.1-or-later): open our own main menu
+	// (builtin/craftworld_menu, connects to one world) and switch off the Luanti public server list and the
+	// content store. Build with -DENABLE_UPDATE_CHECKER=FALSE. A player's minetest.conf still overrides these.
+	settings->setDefault("main_menu_script", porting::path_share + DIR_DELIM "builtin"
+			DIR_DELIM "craftworld_menu" DIR_DELIM "init.lua");
+	settings->setDefault("serverlist_url", "");
+	settings->setDefault("contentdb_url", "");
+
 	// Server
 	settings->setDefault("strip_color_codes", "true");
 #ifndef NDEBUG
