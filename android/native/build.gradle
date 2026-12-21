@@ -9,6 +9,7 @@ android {
 		externalNativeBuild {
 			cmake {
 				arguments "-DANDROID_STL=c++_shared",
+					"-DVERSION_EXTRA=cw3",
 					"-DENABLE_CURL=1", "-DENABLE_SOUND=1",
 					"-DENABLE_GETTEXT=1",
 					"-DBUILD_UNITTESTS=0", "-DENABLE_UPDATE_CHECKER=0"
@@ -30,7 +31,7 @@ android {
 		abi {
 			enable true
 			reset()
-			include 'armeabi-v7a', 'arm64-v8a', 'x86', 'x86_64'
+			include 'armeabi-v7a', 'arm64-v8a', 'x86_64'
 		}
 	}
 
@@ -59,8 +60,17 @@ if (new File(depsDir, 'armeabi-v7a').exists()) {
 		overwrite false
 	}
 
-	tasks.register("getDeps", Copy) {
+	// Craft World: the prebuilt deps are pinned by checksum ('latest' is a moving name upstream);
+	// a different file fails the build instead of silently changing what we ship
+	tasks.register('verifyDeps', de.undercouch.gradle.tasks.download.Verify) {
 		dependsOn tasks.named("downloadDeps")
+		src depsZip
+		algorithm 'SHA-256'
+		checksum '381f2c9c6d5ff458c30f0c66faa36cd88922205317a182670aaef8931a1f1b6b'
+	}
+
+	tasks.register("getDeps", Copy) {
+		dependsOn tasks.named("verifyDeps")
 
 		from zipTree(depsZip)
 		into depsDir
