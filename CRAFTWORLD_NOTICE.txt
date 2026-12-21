@@ -1,0 +1,21 @@
+Craft World app
+===============
+
+Craft World is made by Lucky Duck Productions LLC.
+
+This app is built on the Luanti game engine (https://www.luanti.org, source https://github.com/luanti-org/luanti),
+version shown in About, with small changes by Lucky Duck Productions LLC: the app opens its own main menu, the Luanti public
+server list, content store and update check are switched off, and the window says "Craft World".
+
+The Luanti engine is free software: you can redistribute it and/or modify it under the terms of the GNU Lesser
+General Public License as published by the Free Software Foundation, version 2.1 or (at your option) any later
+version. See LICENSE.txt and COPYING.LESSER in this folder for the license terms and the engine's credits, including
+the licenses of the fonts and media that ship with the engine.
+
+The complete source code of the engine exactly as built for this release, including every change we made, is
+published beside each release as craftworld-<version>-source.tar.gz. You may modify the engine and relink or rebuild
+the app from that source.
+
+Luanti is the name of its project; this app is not made or endorsed by the Luanti project.
+
+The Craft World games, mods, art and server software are not part of this app and are not covered by this notice.
