@@ -1,0 +1,10 @@
+#!/bin/sh
+# Craft World app launcher (portable tar.gz). The libraries the game needs ride in ./lib, the same set the AppImage
+# carries, so the archive runs without an apt line (2026-12-18: the Debian-built archive needed libjpeg.so.62 with
+# LIBJPEGTURBO_6.2, which no Ubuntu 24.04 package provides).
+here=$(dirname "$(readlink -f "$0")")
+export LD_LIBRARY_PATH="$here/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export LUANTI_USER_PATH="${LUANTI_USER_PATH:-${XDG_DATA_HOME:-$HOME/.local/share}/craftworld}"
+export XDG_CACHE_HOME="${XDG_CACHE_HOME:-$HOME/.cache}/craftworld"
+export SDL_VIDEO_ALLOW_SCREENSAVER="${SDL_VIDEO_ALLOW_SCREENSAVER:-1}"
+cd "$here" && exec ./bin/luanti "$@"
