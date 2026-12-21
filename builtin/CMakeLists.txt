@@ -10,6 +10,7 @@ add_subdirectory(profiler)
 
 set(BUILTIN_SRCS
 	init.lua
+	craftworld_menu/init.lua
 	${BUILTIN_ASYNC_SRCS}
 	${BUILTIN_CLIENT_SRCS}
 	${BUILTIN_COMMON_SRCS}
