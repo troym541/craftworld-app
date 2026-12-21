@@ -1,3 +1,22 @@
+# Craft World app source
+
+Craft World is a customized Luanti client made by Lucky Duck Productions LLC.
+Download the client, its corresponding source archives, and the platform build kit
+at <https://play.klamathliving.com/app/>.
+
+| Release | Source branch |
+|---|---|
+| Linux 5.18.1-cw5 | `craftworld/5.18.1` |
+| Windows 5.18.1-cw5 | `craftworld/5.18.1-cw5-windows` |
+| Android 5.18.1-cw3 | `craftworld/5.18.1-cw3-android` |
+
+See [the platform build instructions](craftworld/README.md), the
+[Craft World notice](CRAFTWORLD_NOTICE.txt), and
+[Luanti's licenses and credits](LICENSE.txt) ([LGPL text](COPYING.LESSER)).
+The upstream Luanti documentation follows.
+
+---
+
 <div align="center">
     <img src="textures/base/pack/logo.png" width="32%">
     <h1>Luanti (formerly Minetest)</h1>
