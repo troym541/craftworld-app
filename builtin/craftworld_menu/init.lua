@@ -224,18 +224,34 @@ local function open(url, what)
 	update()
 end
 
+local function set_enhanced(enabled)
+	for _, key in ipairs(look_effects) do core.settings:set_bool(key, enabled) end
+	local post_before = "craftworld_look_post_processing_before"
+	if enabled and core.settings:get(post_before) == nil then
+		core.settings:set_bool(post_before, core.settings:get_bool("enable_post_processing", false))
+		core.settings:set_bool("enable_post_processing", true)
+	elseif not enabled and core.settings:get(post_before) ~= nil then
+		core.settings:set_bool("enable_post_processing", core.settings:get_bool(post_before))
+		core.settings:remove(post_before)
+	end
+end
+
+-- Enhanced look starts ON in our computer apps (Troy 12/14: "when they download our custom app, it already has the
+-- settings optimized for enhanced visual"; cw-look-1218). Phones start lighter, the Settings switch one tap away.
+-- Done once per install: a player who already set any of the three effects (to_table = their own settings, not the
+-- engine defaults) keeps that choice, and a later switch-off sticks.
+local enhanced_default = "craftworld_enhanced_default_done"
+if PLATFORM ~= "Android" and core.settings:get(enhanced_default) == nil then
+	local own = core.settings.to_table and core.settings:to_table() or {}
+	local untouched = true
+	for _, key in ipairs(look_effects) do untouched = untouched and own[key] == nil end
+	if untouched then set_enhanced(true) end
+	core.settings:set_bool(enhanced_default, true)
+end
+
 core.button_handler = function(fields)
 	if view == "settings" and (fields.enhanced_look == "true" or fields.enhanced_look == "false") then
-		local enabled = fields.enhanced_look == "true"
-		for _, key in ipairs(look_effects) do core.settings:set_bool(key, enabled) end
-		local post_before = "craftworld_look_post_processing_before"
-		if enabled and core.settings:get(post_before) == nil then
-			core.settings:set_bool(post_before, core.settings:get_bool("enable_post_processing", false))
-			core.settings:set_bool("enable_post_processing", true)
-		elseif not enabled and core.settings:get(post_before) ~= nil then
-			core.settings:set_bool("enable_post_processing", core.settings:get_bool(post_before))
-			core.settings:remove(post_before)
-		end
+		set_enhanced(fields.enhanced_look == "true")
 		return update()
 	end
 	if fields.reconnect then
