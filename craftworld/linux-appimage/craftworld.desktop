@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Craft World
+Exec=luanti
+Icon=craftworld
+Categories=Game;
+Terminal=false
