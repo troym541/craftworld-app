@@ -12,6 +12,18 @@ See [LICENSE.txt](LICENSE.txt), [COPYING.LESSER](COPYING.LESSER) and [CRAFTWORLD
 Craft World is not made or endorsed by the Luanti project. The engine's own README is kept as
 [LUANTI_README.md](LUANTI_README.md).
 
+## Source for the versions you can download today
+
+The app downloads are at <https://play.klamathliving.com/app/>. Each one has its own branch and tag here:
+
+| App version | Branch | Tag |
+|---|---|---|
+| Linux 5.18.1-cw5 | [`craftworld/5.18.1`](../../tree/craftworld/5.18.1) | `v5.18.1-cw5-linux` |
+| Windows 5.18.1-cw5 | [`craftworld/5.18.1-cw5-windows`](../../tree/craftworld/5.18.1-cw5-windows) | `v5.18.1-cw5-windows` |
+| Android 5.18.1-cw3 | [`craftworld/5.18.1-cw3-android`](../../tree/craftworld/5.18.1-cw3-android) | `v5.18.1-cw3-android` |
+
+The rest of this page describes the first beta, 5.18.0-cw1, which is what this `main` branch holds.
+
 ## What we changed
 
 Everything we changed is in the commits after upstream tag `5.18.0` (`e8f12bf`):
