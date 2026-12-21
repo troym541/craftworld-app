@@ -5,7 +5,8 @@ endif()
 
 # This can be read from ${PROJECT_NAME} after project() is called
 project(luanti)
-set(PROJECT_NAME_CAPITALIZED "Luanti")
+# Craft World app: the name in the window title, logs and the Windows/macOS packages (engine name stays luanti)
+set(PROJECT_NAME_CAPITALIZED "Craft World")
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED TRUE)
