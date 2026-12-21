@@ -29,7 +29,7 @@ find_runtime_dlls ${compiler%-*}
 mkdir -p $libdir
 
 cd $libdir
-libhost="http://minetest.kitsunemimi.pw"
+libhost="https://minetest.kitsunemimi.pw"
 download "$libhost/llvm/zlib-$zlib_version-win64.zip"
 download "$libhost/llvm/zstd-$zstd_version-win64.zip"
 download "$libhost/llvm/libogg-$ogg_version-win64.zip"
